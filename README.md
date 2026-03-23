@@ -1,69 +1,120 @@
-# 🍽️ Meal Master — Recipe Finder
+# 🎌 Anime Next Watch Generator
 
-A web application that helps users discover, search, and save recipes based on ingredients, dietary preferences, and cuisine types.
+> Can't decide what to watch next? Let us pick for you.
+
+A clean, fast web app that surfaces top-trending anime and lets you filter by genre or top rating — complete with expandable synopsis cards so you know what you're getting into before you commit.
+
+---
 
 ## Features
 
-- **Recipe Search** — Search for recipes by name, ingredient, or cuisine
-- **Ingredient-Based Lookup** — Enter ingredients you have on hand and find matching recipes
-- **Dietary Filters** — Filter by vegetarian, vegan, gluten-free, and more
-- **Recipe Details** — View full ingredient lists, step-by-step instructions, and nutritional info
-- **Save Favorites** — Bookmark recipes to revisit later
+- **Trending List** — Pulls currently trending anime from the Jikan API in real time
+- **Genre Filter** — Browse by genre (Action, Romance, Isekai, Horror, etc.)
+- **Top Rated Filter** — Switch to the highest-rated anime of all time
+- **Synopsis Cards** — Expandable cards showing title, cover art, score, and plot summary
+- **Responsive UI** — Works on desktop and mobile
+
+---
+
+## Demo
+
+> Coming soon — add a screenshot or live link here once deployed.
+
+---
 
 ## Tech Stack
 
-- **Frontend:** HTML, CSS, JavaScript
-- **API:** [TheMealDB](https://www.themealdb.com/api.php) or similar recipe API
-- **Storage:** LocalStorage for saved favorites
+- **Frontend:** HTML, CSS, JavaScript (Vanilla)
+- **API:** [Jikan REST API v4](https://docs.api.jikan.moe) — unofficial MyAnimeList API, no key required
+- No backend required — runs fully in the browser
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-- A modern web browser
-- (Optional) A code editor such as VS Code
+- A modern web browser (Chrome, Firefox, Safari, Edge)
+- (Optional) [VS Code](https://code.visualstudio.com/) + Live Server extension
 
 ### Installation
 
-1. Clone the repository:
+1. **Clone the repo**
    ```bash
-   git clone https://github.com/nihaaljangam-glitch/Meal-Master-Recipe-Finder-.git
-   cd Meal-Master-Recipe-Finder-
+   git clone https://github.com/nihaaljangam-glitch/Anime-Next-Watch-Generator.git
+   cd Anime-Next-Watch-Generator
    ```
 
-2. Open `index.html` in your browser, or use a local dev server:
+2. **Open the app**
+
+   Option A — open directly:
+   ```bash
+   open index.html
+   ```
+
+   Option B — use a local dev server (recommended to avoid CORS issues):
    ```bash
    npx serve .
    ```
+   Then visit `http://localhost:3000`.
 
-## Usage
+---
 
-1. Enter an ingredient or recipe name in the search bar
-2. Apply filters for dietary preferences or cuisine type
-3. Click a recipe card to view full details
-4. Click the bookmark icon to save a recipe to your favorites
+## API Reference
+
+This project uses the free, public **Jikan REST API v4** — no API key required.
+
+- `GET /v4/seasons/now` — Fetch currently airing / trending anime
+- `GET /v4/top/anime` — Fetch top-rated anime
+- `GET /v4/anime?genres={id}` — Fetch anime by genre
+
+Full docs: [https://docs.api.jikan.moe](https://docs.api.jikan.moe)
+
+---
 
 ## Project Structure
 
 ```
-Meal-Master-Recipe-Finder-/
-├── index.html          # Main entry point
+Anime-Next-Watch-Generator/
+├── index.html          # App entry point
 ├── css/
-│   └── styles.css      # Stylesheet
+│   └── styles.css      # Layout and card styles
 ├── js/
-│   ├── app.js          # Main application logic
-│   └── api.js          # API calls and data handling
+│   ├── app.js          # UI logic, event listeners
+│   └── api.js          # Jikan API fetch calls
 └── assets/
-    └── images/         # Static images and icons
+    └── images/         # Icons and placeholder art
 ```
+
+---
+
+## Usage
+
+1. Open the app — the **Trending** list loads automatically
+2. Use the **Genre** dropdown to filter by category
+3. Click **Top Rated** to switch to all-time rankings
+4. Click any card to expand the **Synopsis** section
+
+---
+
+## Roadmap
+
+- [ ] Random anime shuffle button
+- [ ] Watchlist saved to LocalStorage
+- [ ] Pagination / load more
+- [ ] Dark / light mode toggle
+- [ ] Search by title
+
+---
 
 ## Contributing
 
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/your-feature-name`
-3. Commit your changes: `git commit -m "Add your feature"`
-4. Push to the branch: `git push origin feature/your-feature-name`
-5. Open a Pull Request
+3. Commit your changes: `git commit -m "Add: your feature description"`
+4. Push and open a Pull Request
+
+---
 
 ## License
 
